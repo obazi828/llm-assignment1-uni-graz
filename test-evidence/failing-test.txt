@@ -1,0 +1,25 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_causal_mask_prevents_future_leakage ___________________
+
+    def test_causal_mask_prevents_future_leakage():
+        """Changing future tokens cannot alter logits at earlier positions."""
+        torch.manual_seed(0)
+        model = GPT(Config(vocab_size=64, context=8, layers=1, heads=2, width=16))
+        model.eval()
+        earlier = torch.tensor([[1, 2, 3, 4]], dtype=torch.long)
+        changed_future = torch.tensor([[1, 2, 55, 56]], dtype=torch.long)
+        with torch.no_grad():
+            first, _ = model(earlier)
+            second, _ = model(changed_future)
+>       torch.testing.assert_close(first[:, :2, :], second[:, :2, :], atol=1e-6, rtol=1e-6)
+E       AssertionError: Tensor-likes are not close!
+E
+E       Mismatched elements: 128 / 128 (100.0%)
+E       Greatest absolute difference: 0.01678163930773735 at index (0, 1, 45) (up to 1e-06 allowed)
+E       Greatest relative difference: 8.036033630371094 at index (0, 1, 28) (up to 1e-06 allowed)
+
+assignment1\tests\test_student.py:35: AssertionError
+=========================== short test summary info ===========================
+FAILED assignment1/tests/test_student.py::test_causal_mask_prevents_future_leakage
+1 failed in 5.80s

@@ -1,0 +1,4 @@
+Intentional bug: replace the lower-triangular causal attention mask with an upper-triangular one. This lets a query read future keys.
+Failing test exit code: 1
+Corrected test exit code: 0
+The source is restored before the passing test.

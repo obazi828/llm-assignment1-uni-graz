@@ -1,0 +1,11 @@
+--- correct-model.py
++++ deliberately-buggy-model.py
+@@ -58,7 +58,7 @@
+         k = rotate(k, cos[:T], sin[:T])
+         scores = (q @ k.transpose(-2, -1)) / math.sqrt(D)
+         # Query i must not see future key positions j > i.
+-        mask = torch.ones(T, T, device=x.device, dtype=torch.bool).tril()
++        mask = torch.ones(T, T, device=x.device, dtype=torch.bool).triu()
+         scores = scores.masked_fill(~mask, float("-inf"))
+         weights = F.softmax(scores.float(), dim=-1).to(v.dtype)
+         combined = weights @ v

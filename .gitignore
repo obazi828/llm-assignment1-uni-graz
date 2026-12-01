@@ -1,0 +1,14 @@
+﻿.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.bak
+data/
+runs/
+logs/
+*.pt
+*.bin
+.env
+.env.*
+*.pem
+*.key
